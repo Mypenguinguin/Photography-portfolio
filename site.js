@@ -6,13 +6,46 @@ window.SITE = {
   email: 'chanchuenwei69@gmail.com',
   instagram: '',
 
+  // The home page hero. The same photo is written into index.html (<picture class="hero-media">)
+  // so the browser can start loading it straight away: change both together.
   hero: {
-    eyebrow: 'Travel Photography',
+    photo: 'cn26-dscf7307',
+    eyebrow: 'Travel photography',
     title: 'Water, Light & Lanterns',
-    subtitle: 'China · Japan — four journeys, 2025 – 2026',
-    // Missing ids (e.g. a trip not added yet) are skipped automatically
-    slides: ['dscf5939', 'jp26-dscf5349', 'cn26-dscf8067', 'jp25-dscf6188', 'dscf6375', 'jp26-dscf9409', 'dscf6180', 'cn26-dscf7307'],
+    subtitle: 'Photographs from four journeys through China and Japan, 2025 – 2026.',
   },
+
+  // "Selected work" on the home page, in this order. Missing ids are skipped.
+  featured: ['jp26-dscf5349', 'cn26-dscf8067', 'jp25-dscf6188', 'dscf6375', 'dscf6180', 'jp26-dscf3659',
+    'cn26-dscf8299', 'dscf5939', 'jp25-dscf6124', 'jp26-dscf4626', 'jp25-dscf6289', 'dscf6277'],
+
+  // Themes. Every photo in photos.js has one of these ids as its 'category'.
+  categories: [
+    { id: 'landscapes', title: 'Landscapes', cover: 'cn26-dscf8299', blurb: 'Coastlines, gorges, waterfalls and mountain light.' },
+    { id: 'architecture', title: 'Architecture', cover: 'jp25-dscf6289', blurb: 'Castles, pagodas, shrines, bridges and skylines.' },
+    { id: 'street', title: 'Street', cover: 'jp26-dscf8897', blurb: 'Lantern-lit lanes, neon, markets and street food.' },
+    { id: 'nature', title: 'Nature', cover: 'jp26-dscf5757', blurb: 'Cherry blossom, autumn colour, gardens and wildlife.' },
+    { id: 'events', title: 'Events', cover: 'jp26-dscf3659', blurb: 'The Japanese Grand Prix and the Dragon Boat Festival.' },
+  ],
+
+  // Shown on the About and Contact pages.
+  services: [
+    { id: 'prints', title: 'Prints', text: 'Any photograph here can be requested as a print. Tell me which one and the size you have in mind.' },
+    { id: 'licensing', title: 'Licensing', text: 'Want to use a photo in a publication, on a website or in a project? Ask about licensing.' },
+    // PLACEHOLDER: describe the sessions you actually offer (or delete this entry and the
+    // 'Book a session' buttons will point to the general contact form instead).
+    { id: 'session', title: 'Sessions', text: 'Planning a trip, an event or a shoot? Send the date, the place and what you have in mind.' },
+  ],
+
+  contact: {
+    // Optional form service, e.g. 'https://formspree.io/f/abcdwxyz'. Form endpoints like this are
+    // public, not secrets. Leave empty and the form opens a pre-filled email in the visitor's
+    // email app instead of sending anything itself.
+    endpoint: '',
+  },
+
+  // Public address of the live site, used for share links, the sitemap and search metadata.
+  url: 'https://mypenguinguin.github.io/Photography-portfolio/',
 
   // Facts the chat assistant can share with visitors.
   gear: 'Fujifilm X-T10 and X-T30 III, with XF18-55mm, XC13-33mm and XF70-300mm lenses',
@@ -28,9 +61,14 @@ window.SITE = {
   },
 
   aboutPhoto: 'dscf6000',
+  // Add the id of a portrait photo here if you add one; until then the About page uses aboutPhoto.
+  portrait: '',
   about:
     'I travel with a camera to slow down and look closer: at canals at dawn, lanterns in the rain and ' +
     'the way a city changes once the lights come on. This site is my growing archive of those moments.',
+  approach:
+    'Every photograph is edited in Adobe Lightroom Classic, and each one keeps its details: where it was ' +
+    'taken, when, and the camera settings used. Open any photo and press the details button to see them.',
 
   // Approximate map position of each destination [latitude, longitude].
   // Destinations left out simply don't get a pin.

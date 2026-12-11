@@ -17,7 +17,7 @@
 
   /* ---------- Widget ---------- */
   document.body.insertAdjacentHTML('beforeend', `
-    <button class="chat-fab" aria-label="Open chat" aria-expanded="false" data-cursor>
+    <button class="chat-fab" aria-label="Open chat" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg>
       <span>Ask</span>
     </button>
@@ -27,7 +27,7 @@
           <p class="chat-title">${esc(S.name)} assistant</p>
           <p class="chat-sub">${cfg.endpoint ? 'AI answers about the trips and photos' : 'Answers about the trips and photos'}</p>
         </div>
-        <button class="chat-close" aria-label="Close chat" data-cursor>
+        <button class="chat-close" aria-label="Close chat">
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
         </button>
       </header>
@@ -35,7 +35,7 @@
       <div class="chat-chips"></div>
       <form class="chat-form">
         <input class="chat-input" type="text" maxlength="500" placeholder="Ask about a trip, place or photo..." aria-label="Your question" autocomplete="off">
-        <button class="chat-send" type="submit" aria-label="Send" data-cursor>
+        <button class="chat-send" type="submit" aria-label="Send">
           <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </button>
       </form>
@@ -73,7 +73,7 @@
   });
 
   function showChips(list) {
-    chips.innerHTML = list.map((q) => `<button type="button" data-cursor>${esc(q)}</button>`).join('');
+    chips.innerHTML = list.map((q) => `<button type="button">${esc(q)}</button>`).join('');
   }
   chips.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -129,7 +129,7 @@
   function thumbs(photos) {
     if (!photos.length) return '';
     return '<div class="chat-thumbs">' + photos.slice(0, 6).map((p) =>
-      `<button type="button" data-photo="${p.id}" aria-label="Open ${esc(p.title)}" data-cursor="View"><img src="images/thumb/${p.id}.jpg" alt="" loading="lazy"><span>${esc(p.title)}</span></button>`
+      `<button type="button" data-photo="${p.id}" aria-label="Open ${esc(p.title)}"><img src="images/thumb/${p.id}.jpg" alt="" loading="lazy"><span>${esc(p.title)}</span></button>`
     ).join('') + '</div>';
   }
   const typing = () => bubble('bot chat-typing', '<span></span><span></span><span></span>');
@@ -324,9 +324,9 @@
       return { text: `So far there are ${trips.length} trips on the site:\n\n${tripList}`, followUps: trips.map((t) => `Tell me about ${t.title} ${t.dates.split(' ').pop()}`).slice(0, 3) };
     }
     if (has(/\b(favou?rite|best|recommend|highlight|must see|top)\b/)) {
-      const ids = (S.hero && S.hero.slides) || [];
-      const photos = ids.map((id) => P.find((p) => p.id === id)).filter(Boolean);
-      return { text: 'A few favourites are below; tap one to see it full size. The opening slideshow on the home page shows them too.', photos };
+      const ids = S.featured || [];
+      const photos = ids.map((id) => P.find((p) => p.id === id)).filter(Boolean).slice(0, 6);
+      return { text: `A few favourites are below; tap one to see it full size. ${link('Selected work', '#/')} on the home page has more.`, photos };
     }
     if (has(/\b(journal|blog|stor(y|ies)|read|article)\b/)) {
       return { text: 'Stories from the road:\n\n' + (S.journal || []).map((j) => `- ${link(j.title, `#/journal/${j.id}`)}`).join('\n') };

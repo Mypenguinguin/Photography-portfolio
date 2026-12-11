@@ -3,220 +3,502 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travel Photography</title>
-  <meta name="description" content="A travel photography portfolio and journal.">
+  <title>Blooblens — Travel photography from China and Japan</title>
+  <meta name="description" content="Travel photography portfolio and journal by Blooblens: canal towns, castles, cherry blossom, neon cities and mountain gorges from journeys through China and Japan.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="canonical" href="https://mypenguinguin.github.io/Photography-portfolio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blooblens">
+  <meta property="og:title" content="Blooblens — Travel photography from China and Japan">
+  <meta property="og:description" content="Canal towns, castles, cherry blossom, neon cities and mountain gorges: a travel photography portfolio and journal.">
+  <meta property="og:url" content="https://mypenguinguin.github.io/Photography-portfolio/">
+  <meta property="og:image" content="https://mypenguinguin.github.io/Photography-portfolio/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anshun Bridge glowing gold over the Jin River in Chengdu at night.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blooblens — Travel photography from China and Japan">
+  <meta name="twitter:description" content="Canal towns, castles, cherry blossom, neon cities and mountain gorges: a travel photography portfolio and journal.">
+  <meta name="twitter:image" content="https://mypenguinguin.github.io/Photography-portfolio/images/og.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mypenguinguin.github.io/Photography-portfolio/#website",
+        "url": "https://mypenguinguin.github.io/Photography-portfolio/",
+        "name": "Blooblens",
+        "description": "Travel photography portfolio and journal: journeys through China and Japan.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://mypenguinguin.github.io/Photography-portfolio/#photographer" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://mypenguinguin.github.io/Photography-portfolio/#photographer",
+        "name": "Blooblens",
+        "url": "https://mypenguinguin.github.io/Photography-portfolio/",
+        "description": "Travel photography from China and Japan.",
+        "knowsAbout": ["Travel photography", "Landscape photography", "Architecture photography", "Street photography"]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-  <div class="curtain" aria-hidden="true"></div>
 
   <header class="header">
-    <a class="brand" href="#/" data-cursor>
-      <span class="brand-name" data-site="name"></span>
-      <span class="brand-tag" data-site="tagline"></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/trips" data-cursor>Trips</a>
-      <a href="#/map" data-cursor>Map</a>
-      <a href="#/archive" data-cursor>Archive</a>
-      <a href="#/journal" data-cursor>Journal</a>
-      <a href="#/about" data-cursor>About</a>
-    </nav>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-cursor>
-      <span></span><span></span>
-    </button>
+    <div class="header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-name" data-site="name">Blooblens</span>
+        <span class="brand-tag" data-site="tagline">Travel Blog</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#/" data-nav="home">Home</a></li>
+          <li><a href="#/portfolio" data-nav="portfolio">Portfolio</a></li>
+          <li><a href="#/collections" data-nav="collections">Collections</a></li>
+          <li><a href="#/journal" data-nav="journal">Journal</a></li>
+          <li><a href="#/about" data-nav="about">About</a></li>
+          <li><a href="#/contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+        <span class="menu-btn-label">Menu</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Full-screen menu -->
-  <div class="menu" aria-hidden="true">
-    <div class="menu-preview"></div>
-    <div class="menu-inner">
-      <p class="eyebrow">Explore</p>
-      <ul class="menu-links"></ul>
-      <div class="menu-foot">
-        <a class="menu-mail" data-site-href="mailto" data-cursor></a>
-      </div>
+  <!-- Mobile and tablet menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Main">
+      <ul class="menu-list">
+        <li><a href="#/" data-nav="home">Home</a></li>
+        <li><a href="#/portfolio" data-nav="portfolio">Portfolio</a></li>
+        <li><a href="#/collections" data-nav="collections">Collections</a></li>
+        <li><a href="#/journal" data-nav="journal">Journal</a></li>
+        <li><a href="#/about" data-nav="about">About</a></li>
+        <li><a href="#/contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn" href="#/contact/session">Book a session</a>
+      <a class="menu-mail" data-site-href="mailto"></a>
     </div>
   </div>
 
-  <!-- HOME -->
-  <main class="view view-home" data-view="home">
-    <section class="hero" id="top">
-      <div class="hero-slides"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow reveal" data-site="hero.eyebrow"></p>
-        <h1 class="hero-title"></h1>
-        <p class="hero-sub reveal" data-site="hero.subtitle"></p>
-        <div class="hero-actions reveal">
-          <a class="btn" href="#/trips" data-cursor>Explore the trips</a>
-          <a class="btn btn-ghost" href="#/map" data-cursor>Open the map</a>
+  <main id="main-content" tabindex="-1">
+    <noscript><p class="noscript">This site needs JavaScript to show the photographs.</p></noscript>
+
+    <!-- HOME -->
+    <div class="view view-home" data-view="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-media">
+          <source type="image/avif" srcset="images/960/cn26-dscf7307.avif 960w, images/1600/cn26-dscf7307.avif 1600w" sizes="100vw">
+          <img class="hero-img" data-photo="cn26-dscf7307" src="images/full/cn26-dscf7307.jpg" srcset="images/thumb/cn26-dscf7307.jpg 900w, images/full/cn26-dscf7307.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Anshun Bridge glowing gold over the Jin River in Chengdu at night." fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content wrap">
+          <p class="eyebrow" data-site="hero.eyebrow"></p>
+          <h1 class="hero-title" id="hero-title" data-site="hero.title" tabindex="-1"></h1>
+          <p class="hero-sub" data-site="hero.subtitle"></p>
+          <div class="actions">
+            <a class="btn" href="#/portfolio">View portfolio</a>
+            <a class="btn btn-outline btn-light" href="#/collections">Explore collections</a>
+          </div>
+        </div>
+        <a class="hero-credit" href="#/photo/cn26-dscf7307"><span class="hero-credit-title"></span><span class="hero-credit-place"></span></a>
+      </section>
+
+      <section class="section" aria-labelledby="featured-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Portfolio</p>
+              <h2 id="featured-title">Selected work</h2>
+            </div>
+            <a class="link-arrow" href="#/portfolio">View the full portfolio</a>
+          </div>
+          <div class="gallery" data-gallery="featured"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="home-collections-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Collections</p>
+              <h2 id="home-collections-title">Journeys</h2>
+            </div>
+            <a class="link-arrow" href="#/collections">Explore collections</a>
+          </div>
+          <div class="trip-cards" data-trip-cards></div>
+          <h3 class="subhead">Browse by theme</h3>
+          <div class="theme-cards" data-theme-cards></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="home-about-title">
+        <div class="wrap split">
+          <figure class="split-media" data-about-media></figure>
+          <div class="split-text">
+            <p class="eyebrow">About</p>
+            <h2 id="home-about-title" data-site="name"></h2>
+            <p class="lede" data-site="about"></p>
+            <p class="facts" data-facts></p>
+            <div class="actions"><a class="btn btn-outline" href="#/about">About me</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="home-cta-title">
+        <div class="wrap cta-inner">
+          <p class="eyebrow">Contact</p>
+          <h2 id="home-cta-title">Want to use, license or print a photo?</h2>
+          <p class="cta-text">Tell me which photograph and how you would like to use it, or ask about a session.</p>
+          <div class="actions actions-center">
+            <a class="btn" href="#/contact">Contact me</a>
+            <a class="btn btn-outline" href="#/contact/session">Book a session</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PORTFOLIO: every photo, filterable -->
+    <div class="view view-portfolio" data-view="portfolio" hidden>
+      <header class="page-head wrap">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="page-title" tabindex="-1">Every photograph</h1>
+        <p class="page-lede" data-portfolio-lede></p>
+      </header>
+      <div class="wrap">
+        <div class="pf-bar">
+          <div class="chips" role="group" aria-label="Filter by theme" data-chips></div>
+          <div class="pf-controls">
+            <div class="field field-search">
+              <label class="sr-only" for="pf-search">Search photographs</label>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input id="pf-search" type="search" placeholder="Search titles and places" autocomplete="off" enterkeyhint="search">
+            </div>
+            <div class="field">
+              <label class="field-label" for="pf-trip">Journey</label>
+              <select id="pf-trip"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pf-place">Place</label>
+              <select id="pf-place"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="pf-sort">Sort</label>
+              <select id="pf-sort">
+                <option value="trip">By journey</option>
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="title">Title A–Z</option>
+              </select>
+            </div>
+            <div class="layout-toggle" role="group" aria-label="Layout">
+              <button type="button" data-layout="rows" aria-pressed="true" aria-label="Rows">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="7" height="6"/><rect x="11" y="3" width="7" height="6"/><rect x="2" y="11" width="10" height="6"/><rect x="14" y="11" width="4" height="6"/></svg>
+              </button>
+              <button type="button" data-layout="masonry" aria-pressed="false" aria-label="Columns">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="9"/><rect x="11" y="2" width="7" height="5"/><rect x="2" y="13" width="7" height="5"/><rect x="11" y="9" width="7" height="9"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="pf-status">
+          <p role="status" data-pf-count></p>
+          <div class="shortlist-actions" data-shortlist-actions hidden>
+            <a class="btn btn-small" data-shortlist-enquire href="#/contact/shortlist">Ask about these photos</a>
+            <button class="btn btn-small btn-outline" type="button" data-shortlist-clear>Clear shortlist</button>
+          </div>
+        </div>
+        <div class="gallery" data-gallery="portfolio"></div>
+        <div class="empty" data-pf-empty hidden>
+          <p class="empty-title">No photographs match.</p>
+          <p class="empty-text" data-pf-empty-text></p>
+          <button class="btn btn-outline" type="button" data-pf-reset>Clear filters</button>
         </div>
       </div>
-      <div class="hero-foot">
-        <div class="hero-caption"><span class="hero-caption-title"></span><span class="hero-caption-place"></span></div>
-        <div class="hero-dots" role="tablist" aria-label="Slides"></div>
-      </div>
-      <a class="scroll-cue" href="#/trips" aria-label="Scroll down" data-cursor><span></span></a>
-    </section>
+    </div>
 
-    <section class="section" id="trips">
-      <header class="section-head reveal">
-        <p class="eyebrow">Trips</p>
-        <h2>Choose a journey</h2>
+    <!-- COLLECTIONS: journeys, themes and the map -->
+    <div class="view view-collections" data-view="collections" hidden>
+      <header class="page-head wrap">
+        <p class="eyebrow">Collections</p>
+        <h1 class="page-title" tabindex="-1">Collections</h1>
+        <p class="page-lede">Browse the photographs by journey, by theme or on the map.</p>
       </header>
-      <div class="tickets"></div>
-    </section>
+      <section class="section section-tight" id="journeys" aria-labelledby="journeys-title">
+        <div class="wrap">
+          <h2 class="section-title" id="journeys-title">Journeys</h2>
+          <div class="trip-cards" data-trip-cards></div>
+        </div>
+      </section>
+      <section class="section section-tight" id="themes" aria-labelledby="themes-title">
+        <div class="wrap">
+          <h2 class="section-title" id="themes-title">Themes</h2>
+          <div class="theme-cards theme-cards-large" data-theme-cards></div>
+        </div>
+      </section>
+      <section class="section section-tight" id="map" aria-labelledby="map-title">
+        <div class="wrap">
+          <h2 class="section-title" id="map-title">Map</h2>
+          <div class="map-tabs" role="group" aria-label="Show a journey on the map"></div>
+          <div class="atlas"><div class="atlas-map" role="region" aria-label="Map of every place in the collections"></div></div>
+          <div class="place-index" data-place-index></div>
+        </div>
+      </section>
+    </div>
 
-    <section class="section atlas-section" id="map">
-      <header class="section-head reveal">
-        <p class="eyebrow">Map</p>
-        <h2>Where the camera went</h2>
-      </header>
-      <div class="atlas-tabs reveal" role="tablist" aria-label="Show trip on map"></div>
-      <div class="atlas reveal"><div class="atlas-map" aria-label="Map of all destinations"></div></div>
-    </section>
-
-    <section class="section" id="journal">
-      <header class="section-head reveal">
+    <!-- JOURNAL -->
+    <div class="view view-journal" data-view="journal" hidden>
+      <header class="page-head wrap">
         <p class="eyebrow">Journal</p>
-        <h2>Stories from the road</h2>
+        <h1 class="page-title" tabindex="-1">Stories from the road</h1>
       </header>
-      <div class="posts"></div>
-      <div class="posts-more"><button class="btn btn-ghost" type="button" data-cursor>All stories</button></div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="about-media reveal"><img alt="" loading="lazy"></div>
-      <div class="about-text reveal">
-        <p class="eyebrow">About</p>
-        <h2 data-site="name"></h2>
-        <p data-site="about"></p>
-        <a class="btn" data-site-href="mailto" data-cursor>Get in touch</a>
+      <div class="wrap section section-flush">
+        <div class="posts"></div>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <!-- ARCHIVE: every photo, filterable -->
-  <main class="view view-archive" data-view="archive" hidden>
-    <section class="section archive" id="portfolio">
-      <header class="section-head">
-        <p class="eyebrow">Archive</p>
-        <h1 class="archive-title">Every frame</h1>
+    <!-- TRIP (chapters) and DESTINATION -->
+    <div class="view view-collection" data-view="collection" hidden>
+      <section class="banner">
+        <picture class="banner-media"></picture>
+        <div class="banner-content wrap">
+          <a class="back" href="#/collections"></a>
+          <p class="banner-native"></p>
+          <h1 class="banner-title" tabindex="-1"></h1>
+          <p class="banner-meta"></p>
+          <p class="banner-blurb"></p>
+        </div>
+      </section>
+      <nav class="route-nav" aria-label="Places on this journey" hidden><ol></ol></nav>
+      <div class="wrap section collection-body">
+        <div class="trip-overview"></div>
+        <div class="chapters"></div>
+        <div class="gallery" data-gallery="collection"></div>
+        <nav class="pager" aria-label="More collections"></nav>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <div class="view view-story" data-view="story" hidden>
+      <article class="story">
+        <header class="story-head">
+          <picture class="story-cover"></picture>
+          <div class="story-head-text wrap">
+            <a class="back" href="#/journal">&larr; Journal</a>
+            <p class="eyebrow story-date"></p>
+            <h1 class="story-title" tabindex="-1"></h1>
+            <p class="story-excerpt"></p>
+          </div>
+        </header>
+        <div class="story-body"></div>
+        <footer class="story-foot"></footer>
+      </article>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="view view-about" data-view="about" hidden>
+      <header class="wrap about-head">
+        <div class="about-intro">
+          <p class="eyebrow">About</p>
+          <h1 class="page-title" tabindex="-1" data-site="name"></h1>
+          <p class="lede" data-site="about"></p>
+          <p class="facts" data-facts></p>
+          <div class="actions">
+            <a class="btn" href="#/contact">Contact me</a>
+            <a class="btn btn-outline" href="#/contact/session">Book a session</a>
+          </div>
+        </div>
+        <figure class="about-photo" data-about-media></figure>
       </header>
-      <div class="toolbar">
-        <div class="filters" role="tablist" aria-label="Filter by trip"><span class="filter-ink"></span></div>
-        <div class="layout-toggle" role="group" aria-label="Layout">
-          <button class="is-active" data-layout="rows" aria-label="Row layout" data-cursor>
-            <svg viewBox="0 0 20 20"><rect x="2" y="3" width="7" height="6"/><rect x="11" y="3" width="7" height="6"/><rect x="2" y="11" width="10" height="6"/><rect x="14" y="11" width="4" height="6"/></svg>
-          </button>
-          <button data-layout="masonry" aria-label="Column layout" data-cursor>
-            <svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="9"/><rect x="11" y="2" width="7" height="5"/><rect x="2" y="13" width="7" height="5"/><rect x="11" y="9" width="7" height="9"/></svg>
-          </button>
+      <section class="section section-tight" aria-labelledby="approach-title">
+        <div class="wrap about-grid">
+          <h2 class="section-title" id="approach-title">How I work</h2>
+          <div>
+            <p class="lede" data-site="approach"></p>
+            <dl class="gear" data-gear></dl>
+          </div>
+        </div>
+      </section>
+      <section class="section section-tight" aria-labelledby="specialties-title">
+        <div class="wrap about-grid">
+          <h2 class="section-title" id="specialties-title">What I photograph</h2>
+          <ul class="specialties" data-specialties></ul>
+        </div>
+      </section>
+      <section class="section section-tight" aria-labelledby="services-title">
+        <div class="wrap about-grid">
+          <h2 class="section-title" id="services-title">Prints, licensing and sessions</h2>
+          <ul class="services" data-services></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="view view-contact" data-view="contact" hidden>
+      <div class="wrap contact">
+        <div class="contact-intro">
+          <p class="eyebrow">Contact</p>
+          <h1 class="page-title" tabindex="-1">Say hello</h1>
+          <p class="lede">Questions about a photograph, a print or a licence, or planning a session? Send a message and include as much detail as you like.</p>
+          <dl class="contact-details">
+            <div><dt>Email</dt><dd><a data-site-href="mailto"></a> <button class="copy-btn" type="button" data-copy-email>Copy</button></dd></div>
+          </dl>
+          <ul class="services services-compact" data-services></ul>
+        </div>
+        <form class="contact-form" novalidate>
+          <div class="form-error" role="alert" hidden></div>
+          <div class="form-row">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err">
+            <p class="field-error" id="cf-name-err" hidden></p>
+          </div>
+          <div class="form-row">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err">
+            <p class="field-error" id="cf-email-err" hidden></p>
+          </div>
+          <div class="form-row">
+            <label for="cf-topic">What is it about?</label>
+            <select id="cf-topic" name="topic">
+              <option value="general">A general question</option>
+              <option value="prints">Prints or licensing</option>
+              <option value="session">Booking a session</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="cf-photos">Photos <span class="optional">(optional)</span></label>
+            <input id="cf-photos" name="photos" type="text" placeholder="Titles or links of the photos you mean">
+          </div>
+          <div class="form-row">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-err"></textarea>
+            <p class="field-error" id="cf-message-err" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Leave this field empty</label>
+            <input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-note" data-form-note></p>
+          <button class="btn" type="submit" data-submit></button>
+        </form>
+        <div class="form-done" tabindex="-1" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h2 class="done-title"></h2>
+          <p class="done-text"></p>
+          <button class="btn btn-outline" type="button" data-form-again>Write another message</button>
         </div>
       </div>
-      <div class="subfilters" role="tablist" aria-label="Filter by destination"></div>
-      <div class="gallery" data-gallery="portfolio"></div>
-    </section>
-  </main>
+    </div>
 
-  <!-- TRIP (chapters) and DESTINATION -->
-  <main class="view view-collection" data-view="collection" hidden>
-    <section class="banner">
-      <div class="banner-img"></div>
-      <div class="banner-content">
-        <a class="back" href="#/trips" data-cursor>&larr; All trips</a>
-        <p class="banner-native"></p>
-        <h1 class="banner-title"></h1>
-        <p class="banner-meta"></p>
-        <p class="banner-blurb"></p>
-      </div>
-    </section>
-    <nav class="route-nav" aria-label="Destinations on this trip"><ol></ol></nav>
-    <section class="section collection-body">
-      <div class="trip-overview"></div>
-      <div class="chapters"></div>
-      <div class="gallery" data-gallery="collection"></div>
-      <nav class="pager"></nav>
-    </section>
-  </main>
-
-  <!-- STORY -->
-  <main class="view view-story" data-view="story" hidden>
-    <article class="story">
-      <header class="story-head">
-        <div class="story-cover"></div>
-        <div class="story-head-text">
-          <a class="back" href="#/journal" data-cursor>&larr; Journal</a>
-          <p class="eyebrow story-date"></p>
-          <h1 class="story-title"></h1>
-          <p class="story-excerpt"></p>
+    <!-- NOT FOUND -->
+    <div class="view view-notfound" data-view="notfound" hidden>
+      <div class="wrap notfound">
+        <p class="eyebrow">Not found</p>
+        <h1 class="page-title" tabindex="-1">This page doesn't exist</h1>
+        <p class="lede">The link may be old or mistyped. Try the portfolio or the collections instead.</p>
+        <div class="actions actions-center">
+          <a class="btn" href="#/portfolio">View portfolio</a>
+          <a class="btn btn-outline" href="#/">Home</a>
         </div>
-      </header>
-      <div class="story-body"></div>
-      <footer class="story-foot"></footer>
-    </article>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">
-    <p><span data-site="name"></span> &middot; <span data-site="tagline"></span></p>
-    <p><a data-site-href="mailto" data-cursor></a></p>
-    <p class="footer-small">&copy; <span class="year"></span> All photographs, all rights reserved.</p>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name" data-site="name">Blooblens</p>
+        <p data-site="tagline">Travel Blog</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a href="#/portfolio">Portfolio</a></li>
+          <li><a href="#/collections">Collections</a></li>
+          <li><a href="#/journal">Journal</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-mail"><a data-site-href="mailto"></a></p>
+    </div>
+    <p class="footer-small wrap">&copy; <span class="year"></span> <span data-site="name">Blooblens</span>. All photographs, all rights reserved.</p>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
     <div class="lb-bg"></div>
     <div class="lb-top">
-      <span class="lb-count"></span>
+      <span class="lb-count" aria-hidden="true"></span>
       <div class="lb-tools">
-        <button class="lb-info-btn" aria-label="Photo details" aria-pressed="false" data-cursor>
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2"/></svg>
+        <button class="lb-fav" type="button" aria-pressed="false" aria-label="Add to shortlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
-        <button class="lb-play" aria-label="Play slideshow" data-cursor>
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        <button class="lb-info-btn" type="button" aria-pressed="false" aria-label="Photo details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
         </button>
-        <button class="lb-grid" aria-label="Show thumbnails" data-cursor>
-          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        <button class="lb-play" type="button" aria-label="Play slideshow">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
         </button>
-        <button class="lb-share" aria-label="Copy link to photo" data-cursor>
-          <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button class="lb-grid" type="button" aria-pressed="false" aria-label="Show thumbnails">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg>
         </button>
-        <button class="lb-full" aria-label="Full screen" data-cursor>
-          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <button class="lb-share" type="button" aria-label="Copy link to this photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
-        <button class="lb-close" aria-label="Close" data-cursor>
-          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8"/></svg>
+        <button class="lb-full" type="button" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button class="lb-close" type="button" aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8"/></svg>
         </button>
       </div>
-      <span class="lb-timer"></span>
+      <span class="lb-timer" aria-hidden="true"></span>
     </div>
     <div class="lb-stage">
-      <button class="lb-nav lb-prev" aria-label="Previous photo" data-cursor="Prev">
-        <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
       <figure class="lb-figure">
         <span class="lb-imprint" aria-hidden="true"></span>
-        <img class="lb-blur" alt="">
-        <img class="lb-img" alt="">
+        <img class="lb-blur" alt="" aria-hidden="true">
+        <picture class="lb-picture"><source type="image/avif"><img class="lb-img" alt=""></picture>
+        <span class="spinner" aria-hidden="true"></span>
+        <div class="lb-error" hidden>
+          <p>This photo couldn't be loaded.</p>
+          <button class="btn btn-small btn-outline btn-light" type="button">Try again</button>
+        </div>
       </figure>
-      <button class="lb-nav lb-next" aria-label="Next photo" data-cursor="Next">
-        <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <button class="lb-nav lb-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
     </div>
     <div class="lb-info">
       <p class="lb-place"></p>
-      <h3 class="lb-title"></h3>
+      <h2 class="lb-title" id="lb-title"></h2>
       <p class="lb-caption"></p>
     </div>
-    <div class="lb-strip"></div>
+    <div class="lb-strip" hidden></div>
     <aside class="lb-panel" aria-label="Photo details">
       <div class="lbp-sec lbp-head">
         <p class="lbp-frame"></p>
@@ -224,25 +506,29 @@
         <p class="lbp-caption"></p>
       </div>
       <div class="lbp-sec">
-        <p class="lbp-label">Where</p>
+        <h4 class="lbp-label">Where</h4>
         <p class="lbp-place"></p>
         <div class="lbp-map"></div>
-        <a class="lbp-more" data-cursor></a>
+        <a class="lbp-more" href="#/collections"></a>
       </div>
       <div class="lbp-sec">
-        <p class="lbp-label">When</p>
+        <h4 class="lbp-label">When</h4>
         <p class="lbp-when"></p>
       </div>
       <div class="lbp-sec">
-        <p class="lbp-label">Camera</p>
+        <h4 class="lbp-label">Camera</h4>
         <dl class="lbp-exif"></dl>
       </div>
+      <div class="lbp-sec">
+        <h4 class="lbp-label">Related photographs</h4>
+        <div class="lbp-related"></div>
+      </div>
     </aside>
+    <p class="sr-only" aria-live="polite" data-lb-status></p>
   </div>
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="site.js"></script>
   <script src="photos.js"></script>
   <script src="app.js"></script>

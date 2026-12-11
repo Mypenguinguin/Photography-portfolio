@@ -2,7 +2,8 @@
 
 Usage (from the website folder):
     python tools/add_photos.py <photo or folder> [...] --collection suzhou
-    python tools/add_photos.py ../Edited/DSCF5939.JPG --collection suzhou --title "Shantang after dark"
+    python tools/add_photos.py ../Edited/DSCF5939.JPG --collection suzhou --category street --title "Shantang after dark"
+    python tools/build_images.py      # then build the AVIF sizes the site serves
 
 For every photo this writes a large copy (images/full) and a grid copy
 (images/thumb), strips camera metadata (including any GPS), and adds an
@@ -75,7 +76,7 @@ def camera_data(path):
     return data, when
 
 
-def add(path, collection, title=None, caption='', prefix=''):
+def add(path, collection, title=None, caption='', prefix='', category=''):
     pid = prefix + os.path.splitext(os.path.basename(path))[0].lower()
     im = Image.open(path)
     date = taken(im)
@@ -96,6 +97,7 @@ def add(path, collection, title=None, caption='', prefix=''):
     return {
         'id': pid,
         'collection': collection,
+        'category': category,
         'title': title or pid.upper(),
         'caption': caption,
         'date': date,
@@ -122,6 +124,7 @@ def main():
     ap.add_argument('--collection', required=True, help='collection id from site.js, e.g. suzhou')
     ap.add_argument('--title', help='title (only when adding a single photo)')
     ap.add_argument('--caption', default='')
+    ap.add_argument('--category', default='', help='theme id from site.js categories, e.g. landscapes')
     ap.add_argument('--prefix', default='', help='prefix for photo ids, e.g. jp25- (cameras reuse file names)')
     a = ap.parse_args()
     photos = load()
@@ -130,7 +133,7 @@ def main():
         pid = a.prefix + os.path.splitext(os.path.basename(path))[0].lower()
         if known.get(pid, a.collection) != a.collection:
             sys.exit(f'{pid} already belongs to "{known[pid]}"; use --prefix to keep both')
-        entry = add(path, a.collection, a.title, a.caption, a.prefix)
+        entry = add(path, a.collection, a.title, a.caption, a.prefix, a.category)
         if entry['id'] in known:
             photos = [entry if p['id'] == entry['id'] else p for p in photos]
             print('updated', entry['id'])
@@ -138,6 +141,7 @@ def main():
             photos.append(entry)
             print('added', entry['id'])
     save(photos)
+    print('Now run: python tools/build_images.py')
 
 
 if __name__ == '__main__':
